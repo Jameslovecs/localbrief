@@ -41,7 +41,7 @@ type View = "brief" | "saved" | "sources";
 type Modal = "places" | "subscribe" | "about" | null;
 const PREFS = "localbrief:places:v1",
   SAVED = "localbrief:saved:v1",
-  CACHE = "localbrief:cache:v2";
+  CACHE = "localbrief:cache:v3";
 const topicIcons = {
   "All stories": Newspaper,
   "City hall": Building2,
@@ -1298,8 +1298,8 @@ export default function Home() {
             <Rss size={32} />
           </div>
           <p className="modal-description">
-            Add this link to any RSS reader to receive fresh headlines from your
-            places. Your reader checks for updates, even when Localbrief is
+            Add this link to your RSS reader to receive fresh headlines from
+            your places. Your reader checks for updates, even when Localbrief is
             closed.
           </p>
           <div className="feed-includes">

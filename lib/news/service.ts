@@ -68,7 +68,7 @@ async function loadSource(
   source: Source,
 ): Promise<{ stories: Story[]; health: SourceStatus }> {
   const cache = edgeCache();
-  const key = new Request("https://localbrief-cache.invalid/v2/" + source.id);
+  const key = new Request("https://localbrief-cache.invalid/v3/" + source.id);
   let cached = memory.get(source.id);
   if (!cached && cache) {
     try {
@@ -97,7 +97,6 @@ async function loadSource(
     });
     if (!response.ok) throw new Error("Publisher returned " + response.status);
     const stories = parseFeed(await readLimited(response), source);
-    if (!stories.length) throw new Error("No readable entries");
     const data = { stories, fetchedAt: new Date().toISOString() };
     memory.set(source.id, data);
     if (cache) {

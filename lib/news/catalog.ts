@@ -20,6 +20,7 @@ export type Source = {
   places: PlaceId[];
   kind: "Independent" | "Official";
   topic?: Topic;
+  localTerms?: string[];
   description: string;
 };
 export const PLACES: {
@@ -140,12 +141,27 @@ export const SOURCES: Source[] = [
     feed: "https://www.theurbanist.org/feed/",
     places: ["seattle"],
     kind: "Independent",
-    topic: "Getting around",
     description:
       "Puget Sound transportation, housing, and urban policy. Includes regional coverage.",
   },
   {
     id: "geekwire",
+    localTerms: [
+      "Seattle",
+      "Bellevue",
+      "Redmond",
+      "Tacoma",
+      "Everett",
+      "Puget Sound",
+      "Microsoft",
+      "Amazon",
+      "Boeing",
+      "Madrona",
+      "University of Washington",
+      "Zillow",
+      "Expedia",
+      "Washington state",
+    ],
     name: "GeekWire",
     url: "https://www.geekwire.com/",
     feed: "https://www.geekwire.com/feed/",
@@ -153,10 +169,28 @@ export const SOURCES: Source[] = [
     kind: "Independent",
     topic: "Business",
     description:
-      "Seattle-based technology and business reporting. Includes regional and national stories.",
+      "Technology and business reporting filtered for the Seattle region and major local employers. Includes company news beyond the region.",
   },
   {
     id: "nwa",
+    localTerms: [
+      "Seattle",
+      "Bellevue",
+      "Redmond",
+      "Tacoma",
+      "Everett",
+      "Puget Sound",
+      "King County",
+      "Snohomish",
+      "Washington state",
+      "Ferguson",
+      "Olympia",
+      "Highline",
+      "Renton",
+      "Kent",
+      "Issaquah",
+      "CID",
+    ],
     name: "Northwest Asian Weekly",
     url: "https://nwasianweekly.com/",
     feed: "https://nwasianweekly.com/feed/",
@@ -164,7 +198,7 @@ export const SOURCES: Source[] = [
     kind: "Independent",
     topic: "Community",
     description:
-      "Asian American community reporting in the Pacific Northwest and beyond.",
+      "Asian American community reporting, filtered for Seattle and the surrounding Washington communities.",
   },
   {
     id: "bellevue",
@@ -249,13 +283,26 @@ export const SOURCES: Source[] = [
   },
   {
     id: "opb",
+    localTerms: [
+      "Portland",
+      "Multnomah",
+      "Beaverton",
+      "Gresham",
+      "Hillsboro",
+      "Clackamas",
+      "Tigard",
+      "Lake Oswego",
+      "Vancouver",
+      "TriMet",
+      "Metro council",
+    ],
     name: "OPB",
     url: "https://www.opb.org/",
     feed: "https://www.opb.org/arc/outboundfeeds/rss/?outputType=xml",
     places: ["portland"],
     kind: "Independent",
     description:
-      "Public media reporting for Oregon and Southwest Washington. Regional coverage.",
+      "Public media reporting, filtered for Portland and nearby communities. Keyword filtering can miss some local stories.",
   },
 ];
 export function parsePlaces(value: string | null): PlaceId[] {

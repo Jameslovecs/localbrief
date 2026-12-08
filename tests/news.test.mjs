@@ -210,3 +210,31 @@ test("feed excerpts never exceed 24 words plus ellipsis", () => {
   assert.equal(s.excerpt.split(" ").length, 24);
   assert.ok(s.excerpt.endsWith("…"));
 });
+
+test("regional feed filters retain local stories and exclude unrelated national stories", () => {
+  const regional = { ...source, localTerms: ["Portland", "Multnomah"] };
+  const xml = rss(
+    item("Portland music venue opens", "https://example.org/local") +
+      item("National entertainment awards", "https://example.org/national") +
+      item(
+        "County budget update",
+        "https://example.org/county",
+        "<description>Multnomah leaders will meet.</description>",
+      ),
+  );
+  const stories = parseFeed(xml, regional, now);
+  assert.deepEqual(
+    stories.map((s) => s.url),
+    ["https://example.org/local", "https://example.org/county"],
+  );
+});
+test("multiple feed categories still exclude explicit paid content", () => {
+  const xml = rss(
+    item(
+      "Our partner update",
+      undefined,
+      "<category>Community</category><category>WSB sponsors</category>",
+    ),
+  );
+  assert.equal(parseFeed(xml, source, now).length, 0);
+});

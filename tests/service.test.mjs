@@ -77,3 +77,18 @@ test("all unavailable publishers produce honest empty results", async () => {
     f.mock.restore();
   }
 });
+
+test("a healthy feed with no matching local articles is not reported as an outage", async () => {
+  const f = mock.method(
+    globalThis,
+    "fetch",
+    async () => new Response('<rss version="2.0"><channel></channel></rss>'),
+  );
+  try {
+    const data = await getNews(["bellevue"]);
+    assert.equal(data.stories.length, 0);
+    assert.ok(data.sources.every((x) => x.status === "live"));
+  } finally {
+    f.mock.restore();
+  }
+});

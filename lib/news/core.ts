@@ -160,13 +160,15 @@ export function parseFeed(
           )?.["@_href"];
     const url = safeUrl(link, source.url);
     if (!title || !url) return [];
-    const categories = array(e.category).map(plainText).join(" ");
+    const categories = array(e.category).map(plainText);
     if (
       /sponsored (content|post|article)|paid (post|content)|partner content|new WSB sponsor|welcoming.{0,40}sponsor/i.test(
         title,
       ) ||
-      /^(sponsored|sponsors|WSB sponsors|paid content)$/i.test(
-        categories.trim(),
+      categories.some((category) =>
+        /^(sponsored|sponsors|WSB sponsors|paid content)$/i.test(
+          category.trim(),
+        ),
       )
     )
       return [];
@@ -185,6 +187,15 @@ export function parseFeed(
       "",
     );
     text = text.replace(/\s*Read More\s*$/i, "");
+    if (source.localTerms) {
+      const context = `${title} ${text} ${categories.join(" ")}`.toLowerCase();
+      if (
+        !source.localTerms.some((term) =>
+          new RegExp("\\b" + term.toLowerCase() + "\\b").test(context),
+        )
+      )
+        return [];
+    }
     const words = text.split(/\s+/);
     const excerpt =
       words.slice(0, 24).join(" ").slice(0, 190) +
